@@ -1,0 +1,3 @@
+# the data is LF on every system (see Format in the README), whatever core.autocrlf says
+*.csv  text eol=lf
+*.json text eol=lf
