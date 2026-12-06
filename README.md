@@ -72,7 +72,7 @@ specification: `schema/schema.json` (machine-readable) and `docs/csv-schema.md`
 (human-readable). `data/shelf.json` states which version of it this data follows:
 
 ```json
-{ "schema_version": "ADR-0013" }
+{ "schema_version": "ADR-0017" }
 ```
 
 The data must always match that version. When the specification changes, the data is
@@ -82,7 +82,7 @@ media-shelf, and its *Migration* section says how to migrate; the migration prog
 its `scripts/migrations/` folder, for example:
 
 ```text
-go run ./scripts/migrations/adr_0013_actors <path to this repository>/data
+go run ./scripts/migrations/adr_0017_countries <path to this repository>/data
 ```
 
 ## Format
