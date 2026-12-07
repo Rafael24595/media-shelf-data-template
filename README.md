@@ -20,7 +20,8 @@ their own copy, usually private.
    mkdir media-shelf-data/.source
    ```
 
-   Its subfolders (`pending/`, `review/`, `requests/`) are created when they are first used.
+   Its subfolders (`pending/`, `review/`, `wishlist/`, `requests/`) are created when they are
+   first used.
 3. Clone [media-shelf](https://github.com/Rafael24595/media-shelf) next to it: it holds the
    definition of the files (`schema/schema.json`) and the agents that catalog items.
 4. Get [media-shelf-ui](https://github.com/Rafael24595/media-shelf-ui) and write its
@@ -59,6 +60,8 @@ data/                  the dataset (the "data folder" tools are pointed at)
     processed/         photos whose items are all in the data or in the review queue
   review/              photos taken to answer review-queue entries
     processed/         photos whose entries are all closed
+  wishlist/            pictures of wanted titles, sent with wish requests
+    processed/         pictures whose request was applied or rejected
   requests/            review requests and proposals (one JSON file each)
 .images/               images of each item, one folder per id (cover.<ext> is the cover);
                        local only for now, never committed
@@ -133,6 +136,9 @@ go run ./scripts/migrations/adr_0019_wishlist <path to this repository>/data
   when all its entries are closed. The media-shelf-ui queue screen shows the photos and does
   both automatically when its `photos_dir` points to this `.source/` folder; it can also
   upload photos to `pending/` and `review/` (named after the entry) from the browser.
+- **Wanted titles:** a picture of something wanted (a shop's page, a photo taken in a shop)
+  goes in `.source/wishlist/` with a wish request; it moves to `.source/wishlist/processed/`
+  once the request is applied or rejected. It is never cataloged: wishes are not owned items.
 - The `photo` column holds file names, not paths; a name is looked up anywhere under
   `.source/`, so names must be unique (camera names are).
 - Photos are never committed.
