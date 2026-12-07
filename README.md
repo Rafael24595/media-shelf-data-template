@@ -1,8 +1,8 @@
 # media-shelf-data
 
-The data of a personal media inventory: every movie, video game, book and TV series owned,
-plus the items still pending manual review. This repository is a plain data store; nothing in
-it depends on a particular tool.
+The data of a personal media inventory: every movie, video game, book, technical book and TV
+series owned, plus the items still pending manual review. This repository is a plain data
+store; nothing in it depends on a particular tool.
 
 It follows the [media-shelf](https://github.com/Rafael24595/media-shelf) specification and
 is meant to be created from the **media-shelf-data-template** repository: each owner keeps
@@ -49,6 +49,7 @@ data/                  the dataset (the "data folder" tools are pointed at)
   movies.csv           movies, one row per title owned           ids MOV-
   video_games.csv      video games, one row per title owned      ids GAM-
   books.csv            books, one row per title owned            ids BOK-
+  technical_books.csv  technical books, one row per title owned  ids TEC-
   series.csv           TV series and miniseries                  ids SER-
   review_queue.csv     things the owner must check by hand       ids REV-
   shelf.json           manifest: the schema version the data follows
@@ -72,7 +73,7 @@ specification: `schema/schema.json` (machine-readable) and `docs/csv-schema.md`
 (human-readable). `data/shelf.json` states which version of it this data follows:
 
 ```json
-{ "schema_version": "ADR-0017" }
+{ "schema_version": "ADR-0018" }
 ```
 
 The data must always match that version. When the specification changes, the data is
@@ -82,7 +83,7 @@ media-shelf, and its *Migration* section says how to migrate; the migration prog
 its `scripts/migrations/` folder, for example:
 
 ```text
-go run ./scripts/migrations/adr_0017_countries <path to this repository>/data
+go run ./scripts/migrations/adr_0018_technical_books <path to this repository>/data
 ```
 
 ## Format
