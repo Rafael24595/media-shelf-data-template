@@ -1,8 +1,8 @@
 # media-shelf-data
 
 The data of a personal media inventory: every movie, video game, book, technical book and TV
-series owned, plus the items still pending manual review. This repository is a plain data
-store; nothing in it depends on a particular tool.
+series owned, the items still pending manual review and the titles wanted. This repository
+is a plain data store; nothing in it depends on a particular tool.
 
 It follows the [media-shelf](https://github.com/Rafael24595/media-shelf) specification and
 is meant to be created from the **media-shelf-data-template** repository: each owner keeps
@@ -52,6 +52,7 @@ data/                  the dataset (the "data folder" tools are pointed at)
   technical_books.csv  technical books, one row per title owned  ids TEC-
   series.csv           TV series and miniseries                  ids SER-
   review_queue.csv     things the owner must check by hand       ids REV-
+  wishlist.csv         titles the owner wants (not owned items)  ids WSH-
   shelf.json           manifest: the schema version the data follows
 .source/               photos, never committed
   pending/             new photos to catalog
@@ -64,7 +65,9 @@ data/                  the dataset (the "data folder" tools are pointed at)
 ```
 
 `review_queue.csv` holds unidentified items, ambiguous versions, box sets with unknown
-contents, inferred data, items that need a new photo or a schema change.
+contents, inferred data, items that need a new photo or a schema change. `wishlist.csv`
+holds what the owner wants to buy; a wish is closed, never deleted, when it is bought or no
+longer wanted.
 
 ## Definition
 
@@ -73,7 +76,7 @@ specification: `schema/schema.json` (machine-readable) and `docs/csv-schema.md`
 (human-readable). `data/shelf.json` states which version of it this data follows:
 
 ```json
-{ "schema_version": "ADR-0018" }
+{ "schema_version": "ADR-0019" }
 ```
 
 The data must always match that version. When the specification changes, the data is
@@ -83,7 +86,7 @@ media-shelf, and its *Migration* section says how to migrate; the migration prog
 its `scripts/migrations/` folder, for example:
 
 ```text
-go run ./scripts/migrations/adr_0018_technical_books <path to this repository>/data
+go run ./scripts/migrations/adr_0019_wishlist <path to this repository>/data
 ```
 
 ## Format
