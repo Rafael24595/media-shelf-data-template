@@ -107,9 +107,10 @@ go run ./scripts/migrations/adr_0019_wishlist <path to this repository>/data
 2. **Ids** are `<PREFIX>-<NNNN>`, sequential per file, never reused or renumbered.
 3. **Only values allowed by the schema** (formats, platforms, missing pieces, canonical genres
    and tags…). A value the schema does not allow means the specification must change first.
-4. **Personal fields** (`consumed`, `rating`, `condition`, `missing_items`, `reviewed`) are
-   set by the owner. `reviewed=true` means the owner checked the row against the physical copy;
-   new rows start with `reviewed=false`.
+4. **Personal fields** (`consumed`, `rating`, `condition`, `missing_items`, `favorite`,
+   `reviewed`) are set by the owner; `favorite` is `true`, `false` or empty (empty counts as
+   `false`). `reviewed=true` means the owner checked the row against the physical copy; new
+   rows start with `reviewed=false`.
 5. **Never invent data.** Anything that cannot be confirmed goes to `review_queue.csv` as an
    open entry with a concrete question; entries are closed (`resolved`/`discarded`, with date
    and resolution), never deleted.
